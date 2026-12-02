@@ -1,8 +1,8 @@
 # FPGA — od bramki do systemu na chipie
 
-**Wersja do czytania w przeglądarce (wzory, wyszukiwarka, menu modułów, kod w trzech językach przełączany zakładkami): [kanthakdominik.github.io/FPGA](https://kanthakdominik.github.io/FPGA/)**
+**Wersja do czytania w przeglądarce (wzory, wyszukiwarka, menu modułów, kod w trzech językach przełączany zakładkami): [kanthakdominik.github.io/bazy-wiedzy/fpga](https://kanthakdominik.github.io/bazy-wiedzy/fpga/)**
 
-[← Wszystkie bazy wiedzy](https://kanthakdominik.github.io/)
+[← Wszystkie bazy wiedzy](https://kanthakdominik.github.io/bazy-wiedzy/)
 
 Otwarta baza wiedzy o projektowaniu układów FPGA, prowadząca od podstaw logiki cyfrowej do **poziomu zawodowego inżyniera FPGA**: projektowania RTL, weryfikacji (SystemVerilog, UVM, cocotb, metody formalne), analizy czasowej, przejść między domenami zegarowymi, interfejsów, systemów z procesorem i przygotowania do rozmowy kwalifikacyjnej.
 

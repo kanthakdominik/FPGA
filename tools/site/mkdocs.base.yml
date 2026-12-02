@@ -1,6 +1,6 @@
 # Konfiguracja strony GitHub Pages. Menu (nav) dopisuje tools/build_site.py.
 site_name: FPGA — od bramki do systemu na chipie
-site_url: https://kanthakdominik.github.io/FPGA/
+site_url: https://kanthakdominik.github.io/bazy-wiedzy/fpga/
 site_description: Otwarta baza wiedzy o FPGA po polsku — VHDL, Verilog, SystemVerilog, weryfikacja, analiza czasowa, projekty na płytce Arrow DECA (MAX 10)
 repo_url: https://github.com/kanthakdominik/FPGA
 repo_name: kanthakdominik/FPGA

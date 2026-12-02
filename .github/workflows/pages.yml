@@ -1,6 +1,10 @@
-name: Strona (GitHub Pages)
+name: Strona (przekierowania i przebudowa bazy-wiedzy)
 
-# Buduje stronę MkDocs Material z plików .md i publikuje ją na GitHub Pages przy każdym pushu.
+# Strona tej bazy jest budowana i publikowana przez repozytorium bazy-wiedzy pod adresem
+# https://kanthakdominik.github.io/bazy-wiedzy/fpga/ . Ten workflow przy każdym pushu:
+#  1. sprawdza, czy strona się buduje (mkdocs --strict),
+#  2. prosi repozytorium bazy-wiedzy o przebudowę (repository_dispatch, sekret BAZY_WIEDZY_TOKEN),
+#  3. publikuje pod starym adresem /FPGA/ same przekierowania na nowy adres.
 on:
   push:
     branches: [main]
@@ -15,9 +19,12 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  NOWY_ADRES: https://kanthakdominik.github.io/bazy-wiedzy/fpga/
+
 jobs:
   build:
-    name: Budowa strony
+    name: Budowa strony i przekierowań
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -26,16 +33,34 @@ jobs:
           python-version: "3.12"
       - name: Instalacja MkDocs Material
         run: pip install "mkdocs==1.6.1" "mkdocs-material==9.7.7"
-      - name: Przygotowanie i budowa
+      - name: Budowa (kontrola)
         run: |
           python tools/build_site.py
           mkdocs build --strict -f _site/mkdocs.yml
+      - name: Przekierowania ze starego adresu
+        run: python tools/przekierowania.py _site/public _site/przekierowania "$NOWY_ADRES"
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: _site/public
+          path: _site/przekierowania
+
+  rebuild:
+    name: Przebudowa bazy-wiedzy
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: repository_dispatch → kanthakdominik/bazy-wiedzy
+        env:
+          GH_TOKEN: ${{ secrets.BAZY_WIEDZY_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Brak sekretu BAZY_WIEDZY_TOKEN: bazy-wiedzy przebuduje się dopiero w nocnym przebiegu albo po ręcznym uruchomieniu."
+            exit 0
+          fi
+          gh api repos/kanthakdominik/bazy-wiedzy/dispatches \
+            -f event_type=baza-zmieniona -f "client_payload[baza]=fpga"
 
   deploy:
-    name: Publikacja
+    name: Publikacja przekierowań
     needs: build
     runs-on: ubuntu-24.04
     environment:
